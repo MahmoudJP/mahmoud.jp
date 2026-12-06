@@ -31,23 +31,26 @@ const notoArabic = Noto_Sans_Arabic({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Mahmoud Adel | Multilingual Product Builder",
+  title: "Mahmoud Adel | AWS-Certified IT & Infrastructure Professional",
   description: defaultDescription,
   keywords: [
     "Mahmoud Adel",
     "Mahmoud Adel Ibrahim",
+    "AWS Cloud Practitioner",
+    "Cloud Infrastructure",
+    "Infrastructure Engineer",
+    "IT Support",
+    "Windows Troubleshooting",
+    "Backup and Recovery",
+    "NAS",
+    "VPN",
+    "Business Continuity",
+    "Workflow Automation",
     "DTP",
     "Multilingual DTP",
-    "Arabic DTP",
     "Arabic",
     "Japanese",
     "English",
-    "Product Builder",
-    "Software Development",
-    "Interpreter",
-    "Translator",
-    "Translation QC",
-    "Desktop Publishing",
     "Tokyo",
   ],
   authors: [{ name: "Mahmoud Adel Ibrahim" }],
@@ -58,7 +61,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mahmoud Adel | Multilingual Product Builder",
+    title: "Mahmoud Adel | AWS-Certified IT & Infrastructure Professional",
     description: defaultDescription,
     url: siteUrl,
     siteName: "Mahmoud Adel",
@@ -67,18 +70,18 @@ export const metadata: Metadata = {
     alternateLocale: ["ar_EG", "ja_JP"],
     images: [
       {
-        url: "/og.png",
+        url: "/og-cloud-stack-v1.png",
         width: 1200,
         height: 630,
-        alt: "Mahmoud Adel — software for work between languages",
+        alt: "Mahmoud Adel — aspiring cloud engineer focused on systems, cloud, and automation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mahmoud Adel | Multilingual Product Builder",
+    title: "Mahmoud Adel | AWS-Certified IT & Infrastructure Professional",
     description: defaultDescription,
-    images: ["/og.png"],
+    images: ["/og-cloud-stack-v1.png"],
   },
 };
 
@@ -98,7 +101,7 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profile`,
       url: siteUrl,
-      name: "Mahmoud Adel | Multilingual Product Builder",
+      name: "Mahmoud Adel | AWS-Certified IT & Infrastructure Professional",
       description: defaultDescription,
       inLanguage: ["en", "ar", "ja"],
       about: { "@id": `${siteUrl}/#person` },
@@ -126,7 +129,7 @@ const structuredData = {
       sameAs: person.sameAs,
       hasOccupation: {
         "@type": "Occupation",
-        name: "Multilingual Product Builder, DTP Specialist and Interpreter",
+        name: "IT Support and Infrastructure Professional",
         occupationLocation: {
           "@type": "City",
           name: "Tokyo",
@@ -144,7 +147,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ja"
       dir="ltr"
       className={`${geistSans.variable} ${geistMono.variable} ${notoJp.variable} ${notoArabic.variable} h-full antialiased`}
       suppressHydrationWarning
@@ -159,8 +162,8 @@ export default function RootLayout({
           }}
         />
           <LocaleProvider>{children}</LocaleProvider>
-          <AnalyticsTracker />
-          <Analytics />
+          {process.env.ENABLE_PUBLIC_ANALYTICS === "1" && (process.env.ANALYTICS_SALT?.trim().length ?? 0) >= 32 && <AnalyticsTracker />}
+          {process.env.ENABLE_VERCEL_ANALYTICS === "1" && <Analytics />}
         </div>
       </body>
     </html>

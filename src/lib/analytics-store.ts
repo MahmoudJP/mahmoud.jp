@@ -1,10 +1,8 @@
 import { Redis } from "@upstash/redis";
-import { createHash } from "crypto";
+import { createHmac } from "node:crypto";
 
-export type AnalyticsItem = {
-  label: string;
-  value: number;
-};
+type AnalyticsItem = { label: string; value: number };
+type TrackEvent = { path: string; referrer: string; country: string; device: string; visitorId: string };
 
 export type AnalyticsSummary = {
   updatedAt: string;
@@ -14,106 +12,85 @@ export type AnalyticsSummary = {
   referrers: AnalyticsItem[];
   countries: AnalyticsItem[];
   devices: AnalyticsItem[];
+  periodDays: number;
 };
 
-type TrackEvent = {
-  path: string;
-  referrer: string;
-  country: string;
-  device: string;
-  visitorId: string;
-};
+const PREFIX = "mahmoud:analytics:v3";
+const DAYS = 30;
+const DAY_SECONDS = 86400;
+const MAX_DAILY_EVENTS = 5000;
 
-const PREFIX = "mahmoud:analytics";
+const TRACK_PAGE_VIEW = `
+local total = tonumber(redis.call("HGET", KEYS[1], "pageViews") or "0")
+if total >= tonumber(ARGV[1]) then return 0 end
+redis.call("HINCRBY", KEYS[1], "pageViews", 1)
+for n = 4, 7 do redis.call("HINCRBY", KEYS[1], ARGV[n], 1) end
+if redis.call("SADD", KEYS[2], ARGV[3]) == 1 then
+  redis.call("HINCRBY", KEYS[1], "visitors", 1)
+end
+redis.call("EXPIRE", KEYS[1], ARGV[2])
+redis.call("EXPIRE", KEYS[2], 172800)
+return 1`;
 
 function getRedis() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-
-  if (!url || !token) return null;
-
-  return new Redis({ url, token });
+  return url && token ? new Redis({ url, token }) : null;
 }
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
+function utcDay(time: number) {
+  return new Date(time).toISOString().slice(0, 10);
 }
 
-function cleanLabel(value: string, fallback = "Unknown") {
-  const label = value.trim();
-  if (!label) return fallback;
-  return label.slice(0, 160);
-}
-
-function topItems(values: Record<string, unknown> | null, limit = 8): AnalyticsItem[] {
-  return Object.entries(values || {})
-    .map(([label, value]) => ({ label, value: Number(value) || 0 }))
-    .filter((item) => item.value > 0)
-    .sort((a, b) => b.value - a.value)
-    .slice(0, limit);
-}
-
-export function createVisitorId(input: {
-  ip: string;
-  userAgent: string;
-  salt?: string;
-}) {
-  return createHash("sha256")
-    .update(`${today()}:${input.ip}:${input.userAgent}:${input.salt || "mahmoud.jp"}`)
-    .digest("hex");
+export function createVisitorId(input: { ip: string; userAgent: string; salt: string }) {
+  return createHmac("sha256", input.salt).update(JSON.stringify([
+    utcDay(Date.now()), input.ip, input.userAgent,
+  ])).digest("hex");
 }
 
 export async function trackPageView(event: TrackEvent) {
   const redis = getRedis();
-  if (!redis) return { stored: false };
-
-  const date = today();
-  const visitorKey = `${PREFIX}:visitor:${date}:${event.visitorId}`;
-  const isNewVisitor = await redis.set(visitorKey, "1", { ex: 60 * 60 * 48, nx: true });
-
-  await Promise.all([
-    redis.hincrby(`${PREFIX}:totals`, "pageViews", 1),
-    redis.hincrby(`${PREFIX}:pages`, cleanLabel(event.path, "/"), 1),
-    redis.hincrby(`${PREFIX}:referrers`, cleanLabel(event.referrer, "Direct"), 1),
-    redis.hincrby(`${PREFIX}:countries`, cleanLabel(event.country, "Unknown"), 1),
-    redis.hincrby(`${PREFIX}:devices`, cleanLabel(event.device, "Other"), 1),
-    redis.set(`${PREFIX}:updatedAt`, date),
-    isNewVisitor ? redis.hincrby(`${PREFIX}:totals`, "visitors", 1) : Promise.resolve(),
+  if (!redis) return;
+  const date = utcDay(Date.now());
+  await redis.eval(TRACK_PAGE_VIEW, [`${PREFIX}:days:${date}`, `${PREFIX}:visitors:${date}`], [
+    MAX_DAILY_EVENTS, DAYS * DAY_SECONDS, event.visitorId,
+    `page:${event.path}`, `referrer:${event.referrer}`, `country:${event.country}`, `device:${event.device}`,
   ]);
-
-  return { stored: true };
 }
 
 export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
+  const now = Date.now();
+  const days = Array.from({ length: DAYS }, (_, index) => utcDay(now - index * DAY_SECONDS * 1000));
   const redis = getRedis();
-  if (!redis) {
-    return {
-      updatedAt: today(),
-      visitors: 0,
-      pageViews: 0,
-      pages: [],
-      referrers: [],
-      countries: [],
-      devices: [],
-    };
+  const totals = new Map<string, number>();
+  let updatedAt = days[0];
+  if (redis) {
+    const pipeline = redis.pipeline();
+    for (const date of days) pipeline.hgetall(`${PREFIX}:days:${date}`);
+    const rows = await pipeline.exec<(Record<string, number | string> | null)[]>();
+    updatedAt = days[rows.findIndex((row) => row?.pageViews)] ?? days[0];
+    for (const row of rows) {
+      for (const [field, count] of Object.entries(row ?? {})) {
+        totals.set(field, (totals.get(field) ?? 0) + (Number(count) || 0));
+      }
+    }
   }
-
-  const [totals, pages, referrers, countries, devices, updatedAt] = await Promise.all([
-    redis.hgetall<Record<string, unknown>>(`${PREFIX}:totals`),
-    redis.hgetall<Record<string, unknown>>(`${PREFIX}:pages`),
-    redis.hgetall<Record<string, unknown>>(`${PREFIX}:referrers`),
-    redis.hgetall<Record<string, unknown>>(`${PREFIX}:countries`),
-    redis.hgetall<Record<string, unknown>>(`${PREFIX}:devices`),
-    redis.get<string>(`${PREFIX}:updatedAt`),
-  ]);
-
+  function top(type: string) {
+    const prefix = type + ":";
+    return Array.from(totals)
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, value]) => ({ label: key.slice(prefix.length), value }))
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 8);
+  }
   return {
-    updatedAt: updatedAt || today(),
-    visitors: Number(totals?.visitors) || 0,
-    pageViews: Number(totals?.pageViews) || 0,
-    pages: topItems(pages),
-    referrers: topItems(referrers),
-    countries: topItems(countries),
-    devices: topItems(devices, 4),
+    updatedAt,
+    visitors: totals.get("visitors") ?? 0,
+    pageViews: totals.get("pageViews") ?? 0,
+    pages: top("page"),
+    referrers: top("referrer"),
+    countries: top("country"),
+    devices: top("device"),
+    periodDays: DAYS,
   };
 }

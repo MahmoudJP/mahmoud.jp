@@ -14,8 +14,8 @@ const t = {
     kicker: "Writing",
     heading: "Notes & articles.",
     sub: "Short write-ups on multilingual DTP, Arabic typesetting quirks, translation QC, and what I learn building DTP Master.",
-    status: "Draft",
-    soon: "Publishing soon — ping me if any of these sound useful and I'll prioritize it.",
+    status: "Article",
+    soon: "More practical notes are on the way.",
     drafts: [
       {
         title: "Arabic in InDesign: the 5 mistakes I see every week",
@@ -35,8 +35,8 @@ const t = {
     kicker: "ライティング",
     heading: "ノート & 記事",
     sub: "多言語DTP、アラビア語の組版、翻訳QC、そしてDTP Masterを作りながら学んだことについての短い記録。",
-    status: "ドラフト",
-    soon: "近日公開予定 — 興味のあるテーマがあれば連絡ください、優先して公開します。",
+    status: "記事",
+    soon: "実務に役立つ記事を今後も追加していきます。",
     drafts: [
       {
         title: "InDesignでのアラビア語:毎週目にする5つのミス",
@@ -56,8 +56,8 @@ const t = {
     kicker: "الكتابة",
     heading: "ملاحظات ومقالات.",
     sub: "كتابات قصيرة عن DTP متعدد اللغات وتحديات تنضيد العربية ومراجعة جودة الترجمة وما أتعلمه أثناء بناء DTP Master.",
-    status: "مسودة",
-    soon: "قريباً — راسلني لو أي عنوان يهمّك وأنا أقدّم نشره.",
+    status: "مقال",
+    soon: "سأضيف المزيد من الملاحظات العملية قريبًا.",
     drafts: [
       {
         title: "العربية في InDesign: ٥ أخطاء أشوفها كل أسبوع",

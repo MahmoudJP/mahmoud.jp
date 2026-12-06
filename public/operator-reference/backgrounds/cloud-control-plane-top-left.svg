@@ -1,0 +1,71 @@
+<svg width="560" height="560" viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+  <!--
+    CLOUD PLATFORM
+    Flat vector construction using the exact public palette of the reference.
+    Every edge sits on a deliberate geometric line: no blur, texture or raster layer.
+  -->
+
+  <!-- Floating region cells -->
+  <path d="M18 18L69 47L18 76L-33 47L18 18Z" fill="#FBCB86"/>
+  <path d="M18 76L69 47V100L18 129V76Z" fill="#F7972A"/>
+  <path d="M-33 47L18 76V129L-33 100V47Z" fill="#EF3239"/>
+
+  <path d="M397 79L447 108L397 137L347 108L397 79Z" fill="#02D4D8"/>
+  <path d="M397 137L447 108V161L397 190V137Z" fill="#01BBBE"/>
+  <path d="M347 108L397 137V190L347 161V108Z" fill="#0C78A3"/>
+
+  <!-- Upper compute deck and controller are offset left to stay clear of the profile card. -->
+  <g transform="translate(-118 0)">
+    <path d="M71 91L220 5L369 91L220 177L71 91Z" fill="#FBCB86"/>
+    <path d="M71 91L220 177V236L71 150V91Z" fill="#EF3239"/>
+    <path d="M369 91L220 177V236L369 150V91Z" fill="#F97211"/>
+    <path d="M220 5L369 91L325 116L176 30L220 5Z" fill="#F7972A"/>
+    <path d="M71 91L176 30L220 55L115 116L71 91Z" fill="#F46B34"/>
+
+    <!-- Controller raised above the deck -->
+    <path d="M139 82L220 35L301 82L220 129L139 82Z" fill="#16181F"/>
+    <path d="M139 82L220 129V178L139 131V82Z" fill="#0D0E12"/>
+    <path d="M301 82L220 129V178L301 131V82Z" fill="#1E2129"/>
+    <path d="M177 80L220 55L263 80L220 105L177 80Z" fill="#0D0E12"/>
+    <path d="M198 84C198 79.8 201.4 76.5 205.8 76.5H207.4C209.5 70.6 214.8 67 221 67C228.3 67 234.2 72 235.2 78.4H237.1C241.5 78.4 245 81.5 245 85.5C245 89.5 241.5 92.5 237.1 92.5H205.8C201.4 92.5 198 89.2 198 84Z" fill="#F0F1F5"/>
+    <path d="M179 126L220 150L261 126" stroke="#5B8DEF" stroke-width="6" stroke-linecap="square"/>
+  </g>
+
+  <!-- Middle network deck -->
+  <path d="M31 224L220 115L409 224L220 333L31 224Z" fill="#02D4D8"/>
+  <path d="M31 224L220 333V403L31 294V224Z" fill="#0C78A3"/>
+  <path d="M409 224L220 333V403L409 294V224Z" fill="#01BBBE"/>
+  <path d="M75 224L220 140L365 224L220 308L75 224Z" fill="#0D0E12"/>
+  <path d="M117 224L220 165L323 224L220 283L117 224Z" fill="#16181F"/>
+
+  <!-- Crisp topology marks -->
+  <path d="M220 183V267M149 224H291" stroke="#F0F1F5" stroke-width="5" stroke-linecap="square"/>
+  <path d="M220 183L245 197L220 211L195 197L220 183Z" fill="#EF3239"/>
+  <path d="M149 210L174 224L149 238L124 224L149 210Z" fill="#F7972A"/>
+  <path d="M291 210L316 224L291 238L266 224L291 210Z" fill="#02D4D8"/>
+  <path d="M220 253L245 267L220 281L195 267L220 253Z" fill="#FBCB86"/>
+
+  <!-- Lower storage deck -->
+  <path d="M-9 381L220 249L449 381L220 513L-9 381Z" fill="#F7972A"/>
+  <path d="M-9 381L220 513V558L-9 449V381Z" fill="#A5161C"/>
+  <path d="M449 381L220 513V558L449 449V381Z" fill="#EF3239"/>
+  <path d="M45 381L220 280L395 381L220 482L45 381Z" fill="#0D0E12"/>
+
+  <!-- Three storage shards -->
+  <path d="M91 373L149 339L207 373L149 407L91 373Z" fill="#F46B34"/>
+  <path d="M162 414L220 380L278 414L220 448L162 414Z" fill="#01C3C7"/>
+  <path d="M233 373L291 339L349 373L291 407L233 373Z" fill="#FBCB86"/>
+  <path d="M149 407V429L91 395V373L149 407Z" fill="#A5161C"/>
+  <path d="M207 373V395L149 429V407L207 373Z" fill="#F97211"/>
+  <path d="M220 448V470L162 436V414L220 448Z" fill="#0C78A3"/>
+  <path d="M278 414V436L220 470V448L278 414Z" fill="#01BBBE"/>
+  <path d="M291 407V429L233 395V373L291 407Z" fill="#F7972A"/>
+  <path d="M349 373V395L291 429V407L349 373Z" fill="#F46B34"/>
+
+  <!-- Connections to the page edge -->
+  <path d="M409 224L468 190L527 224L468 258L409 224Z" fill="#FBCB86"/>
+  <path d="M468 258L527 224V277L468 311V258Z" fill="#F7972A"/>
+  <path d="M449 381L503 350L557 381L503 412L449 381Z" fill="#02D4D8"/>
+  <path d="M503 412L557 381V434L503 465V412Z" fill="#01BBBE"/>
+  <path d="M449 381L503 412V465L449 434V381Z" fill="#0C78A3"/>
+</svg>

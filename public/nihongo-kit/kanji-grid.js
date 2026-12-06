@@ -57,10 +57,6 @@ let combo = 0;
 let matched = 0;
 let drag = null;
 
-function shuffle(items) {
-  return [...items].sort(() => Math.random() - 0.5);
-}
-
 function randomWord(exclude = new Set()) {
   const pool = matchWords.filter((item) => !exclude.has(item.word));
   return pool[Math.floor(Math.random() * pool.length)] || matchWords[Math.floor(Math.random() * matchWords.length)];

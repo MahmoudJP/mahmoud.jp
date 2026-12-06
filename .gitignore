@@ -48,3 +48,9 @@ PROMPT.md
 SESSION-NOTES.md
 .env*.local
 analytics-dashboard.local.html
+
+# Private Studio development packages; never commit to the public website repo.
+/studio-downloads/
+
+# Private working notes; kept outside the public repo.
+/notes/

@@ -2,10 +2,9 @@
 set -e
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SITE_URL="http://localhost:3000/studio"
+SITE_URL="http://localhost:3000/"
 HEALTH_URL="http://127.0.0.1:3000/"
 export NEXTAUTH_URL="http://localhost:3000"
-export STUDIO_LOCAL_PREVIEW="1"
 cd "$PROJECT_DIR"
 
 if ! command -v npm >/dev/null 2>&1; then

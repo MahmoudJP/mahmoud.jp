@@ -269,7 +269,7 @@ if (marquee && !marquee.dataset.cloned) {
   marquee.innerHTML += marquee.innerHTML;
   marquee.dataset.cloned = "true";
   marquee.style.animation = "none";
-  marquee.offsetHeight;
+  void marquee.offsetHeight;
   marquee.style.animation = "";
 }
 

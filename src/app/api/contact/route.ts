@@ -1,23 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { isValidEmail, sendPortfolioMail } from "@/lib/portfolio-mail";
+import { checkPortfolioRateLimit } from "@/lib/portfolio-rate-limit";
 
 export const runtime = "nodejs";
-
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const WINDOW_MS = 60 * 60 * 1000;
-const MAX_PER_WINDOW = 3;
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || entry.resetAt < now) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= MAX_PER_WINDOW) return false;
-  entry.count += 1;
-  return true;
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,43 +15,44 @@ export async function POST(req: NextRequest) {
       typeof email !== "string" ||
       typeof message !== "string" ||
       !name.trim() ||
-      !email.includes("@") ||
+      !isValidEmail(email) ||
+      /[\r\n]/.test(name) ||
       message.trim().length < 5
     ) {
-      return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+      return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
     }
 
-    if (name.length > 100 || email.length > 200 || message.length > 5000) {
-      return NextResponse.json({ error: "Input too long" }, { status: 400 });
+    if (name.length > 100 || message.length > 500) {
+      return NextResponse.json({ error: "INPUT_TOO_LONG" }, { status: 400 });
     }
 
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       req.headers.get("x-real-ip") ||
       "unknown";
-    if (!checkRateLimit(ip)) {
-      return NextResponse.json({ error: "Rate limited" }, { status: 429 });
+    if (!(await checkPortfolioRateLimit("contact", ip))) {
+      return NextResponse.json(
+        { error: "RATE_LIMITED" },
+        { status: 429, headers: { "Retry-After": "3600" } },
+      );
     }
 
-    if (!process.env.RESEND_API_KEY) {
-      return NextResponse.json({ error: "Email not configured" }, { status: 500 });
-    }
-
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: "mahmoud.jp <noreply@mahmoud.jp>",
-      to: "m@mahmoud.jp",
-      replyTo: email,
-      subject: `New message from ${name}`,
-      text: `${message}\n\n---\nFrom: ${name} <${email}>`,
+    const result = await sendPortfolioMail({
+      replyTo: email.trim(),
+      subject: `Portfolio message from ${name.trim()}`,
+      text: `${message.trim()}\n\n---\nFrom: ${name.trim()} <${email.trim()}>`,
     });
 
-    if (error) {
-      return NextResponse.json({ error: "Send failed" }, { status: 500 });
+    if (!result.ok) {
+      const status = result.code === "EMAIL_NOT_CONFIGURED" ? 503 : 502;
+      return NextResponse.json({ error: result.code }, { status });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(
+      { ok: true },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
-    return NextResponse.json({ error: "Bad request" }, { status: 400 });
+    return NextResponse.json({ error: "BAD_REQUEST" }, { status: 400 });
   }
 }

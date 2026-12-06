@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BriefcaseBusiness,
+  Cloud,
   FolderGit2,
   Home as HomeIcon,
   Mail,
   Menu,
-  PenLine,
-  Wrench,
   X,
 } from "lucide-react";
 import { LocaleToggle } from "@/components/LocaleToggle";
@@ -18,48 +18,48 @@ import { useT } from "@/lib/i18n";
 
 const NAV = [
   { href: "/", key: "home", icon: HomeIcon },
+  { href: "/#resume", key: "experience", icon: BriefcaseBusiness },
+  { href: "/#infrastructure", key: "cloud", icon: Cloud },
   { href: "/projects", key: "projects", icon: FolderGit2 },
-  { href: "/writing", key: "writing", icon: PenLine },
-  { href: "/uses", key: "uses", icon: Wrench },
   { href: "/#contact", key: "contact", icon: Mail },
 ] as const;
 
 const labels = {
   en: {
     home: "Home",
+    experience: "Experience",
+    cloud: "Cloud path",
     projects: "Projects",
-    writing: "Writing",
-    uses: "Uses",
     contact: "Contact",
     menu: "Menu",
     close: "Close menu",
-    brand: "Multilingual product builder",
+    brand: "IT support · infrastructure · AWS",
   },
   ja: {
     home: "ホーム",
+    experience: "実務経験",
+    cloud: "クラウド",
     projects: "プロジェクト",
-    writing: "ノート",
-    uses: "使用ツール",
     contact: "お問い合わせ",
     menu: "メニュー",
     close: "メニューを閉じる",
-    brand: "多言語プロダクトビルダー",
+    brand: "社内IT · インフラ · AWS",
   },
   ar: {
     home: "الرئيسية",
+    experience: "الخبرة",
+    cloud: "مسار Cloud",
     projects: "المشاريع",
-    writing: "الكتابة",
-    uses: "الأدوات",
     contact: "تواصل",
     menu: "القائمة",
     close: "إغلاق القائمة",
-    brand: "باني منتجات متعددة اللغات",
+    brand: "دعم IT · بنية تحتية · AWS",
   },
 };
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/#contact") return false;
+  if (href.startsWith("/#")) return false;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

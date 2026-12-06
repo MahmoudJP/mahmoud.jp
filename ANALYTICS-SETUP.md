@@ -1,4 +1,12 @@
-# Analytics Setup Notes
+# Analytics setup
+
+## Current local changes
+
+Public analytics starts off. To enable the in-house count, set `ENABLE_PUBLIC_ANALYTICS=1` and a separate `ANALYTICS_SALT` of at least 32 characters before building. `ENABLE_VERCEL_ANALYTICS=1` separately enables Vercel Web Analytics. The /privacy page describes the enabled collection.
+
+The in-house counter accepts selected public pages, groups referrers, and has a daily write budget. Summary totals are a rolling 30-day window. Visitors are daily visitor counts added together, rather than unique people across the full period. The store retains daily visitor identifiers for up to 48 hours. Legacy counters were left in their existing keys. Pass the read key in `x-dashboard-key`; query strings are no longer accepted.
+
+## Historical deployment notes
 
 This project now has a private, automatic analytics pipeline in addition to Vercel Web Analytics.
 

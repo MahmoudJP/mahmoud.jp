@@ -1,0 +1,54 @@
+<svg width="560" height="660" viewBox="0 0 560 660" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+  <!--
+    DEPLOYMENT CASCADE
+    A complementary flat-vector diagram built from the reference palette.
+  -->
+
+  <!-- Vertical deployment spine -->
+  <path d="M443 -18L527 30V138L443 90V-18Z" fill="#0C78A3"/>
+  <path d="M527 30L611 -18V90L527 138V30Z" fill="#01BBBE"/>
+  <path d="M359 30L443 -18L527 30L443 78L359 30Z" fill="#02D4D8"/>
+
+  <path d="M359 126L443 78V186L359 234V126Z" fill="#F97211"/>
+  <path d="M443 78L527 126V234L443 186V78Z" fill="#F7972A"/>
+  <path d="M275 174L359 126L443 174L359 222L275 174Z" fill="#FBCB86"/>
+
+  <path d="M443 186L527 234V342L443 294V186Z" fill="#EF3239"/>
+  <path d="M527 234L611 186V294L527 342V234Z" fill="#A5161C"/>
+  <path d="M359 234L443 186L527 234L443 282L359 234Z" fill="#F46B34"/>
+
+  <!-- Main rollout platform -->
+  <path d="M114 345L301 237L488 345L301 453L114 345Z" fill="#02D4D8"/>
+  <path d="M114 345L301 453V523L114 415V345Z" fill="#0C78A3"/>
+  <path d="M488 345L301 453V523L488 415V345Z" fill="#01BBBE"/>
+  <path d="M163 345L301 265L439 345L301 425L163 345Z" fill="#0D0E12"/>
+
+  <!-- Pipeline arrow assembled from hard polygons -->
+  <path d="M210 336L301 283L392 336L350 360L301 332L252 360L210 336Z" fill="#F0F1F5"/>
+  <path d="M280 334L301 322L322 334V396L301 408L280 396V334Z" fill="#EF3239"/>
+  <path d="M256 381L301 407L346 381V411L301 437L256 411V381Z" fill="#F7972A"/>
+
+  <!-- Environments fanning out from the platform -->
+  <path d="M-30 302L42 260L114 302L42 344L-30 302Z" fill="#FBCB86"/>
+  <path d="M42 344L114 302V369L42 411V344Z" fill="#F7972A"/>
+  <path d="M-30 302L42 344V411L-30 369V302Z" fill="#EF3239"/>
+
+  <path d="M29 464L101 422L173 464L101 506L29 464Z" fill="#F46B34"/>
+  <path d="M101 506L173 464V531L101 573V506Z" fill="#F97211"/>
+  <path d="M29 464L101 506V573L29 531V464Z" fill="#A5161C"/>
+
+  <path d="M387 490L459 448L531 490L459 532L387 490Z" fill="#02D4D8"/>
+  <path d="M459 532L531 490V557L459 599V532Z" fill="#01BBBE"/>
+  <path d="M387 490L459 532V599L387 557V490Z" fill="#0C78A3"/>
+
+  <!-- Final production tier -->
+  <path d="M145 553L301 463L457 553L301 643L145 553Z" fill="#F7972A"/>
+  <path d="M145 553L301 643V701L145 611V553Z" fill="#A5161C"/>
+  <path d="M457 553L301 643V701L457 611V553Z" fill="#EF3239"/>
+  <path d="M196 553L301 492L406 553L301 614L196 553Z" fill="#16181F"/>
+
+  <!-- Status matrix; all-square to avoid another circular motif -->
+  <path d="M239 546L260 534L281 546L260 558L239 546Z" fill="#01C3C7"/>
+  <path d="M280 570L301 558L322 570L301 582L280 570Z" fill="#F0F1F5"/>
+  <path d="M321 546L342 534L363 546L342 558L321 546Z" fill="#EF3239"/>
+</svg>

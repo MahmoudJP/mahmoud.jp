@@ -1,6 +1,6 @@
 # mahmoud.jp
 
-Personal portfolio for **Mahmoud Adel Ibrahim** — trilingual (Arabic / Japanese / English) DTP specialist and interpreter based in Tokyo. Live at [mahmoud.jp](https://mahmoud.jp).
+Personal portfolio for **Mahmoud Adel Ibrahim** — a trilingual (Arabic / Japanese / English) cloud and infrastructure career portfolio based in Tokyo. Live at [mahmoud.jp](https://mahmoud.jp).
 
 ## Stack
 
@@ -22,7 +22,8 @@ src/
 │   ├── opengraph-image.tsx     # Dynamic OG image (1200×630)
 │   ├── sitemap.ts
 │   ├── robots.ts
-│   ├── api/contact/route.ts    # Resend email handler
+│   ├── api/contact/route.ts    # Contact form email handler
+│   ├── api/request-cv/route.ts # Private CV request handler
 │   ├── projects/               # Projects index + DTP Master
 │   ├── writing/                # Writing / blog
 │   └── uses/                   # Tools & setup page
@@ -37,10 +38,7 @@ src/
     ├── i18n.ts                 # Locale context (en / ja / ar)
     ├── animations.ts           # Shared framer-motion variants
     └── duration.ts             # calcDuration helper
-public/
-├── mahmoud-cropped.jpg
-├── mahmoud.jpg
-└── mahmoud-cv.pdf
+public/                        # Images and other public site assets (no CV file)
 ```
 
 ## Commands
@@ -56,63 +54,16 @@ npm run lint     # ESLint
 
 | Variable | Description |
 |---|---|
-| `RESEND_API_KEY` | Resend API key for contact form |
-| `STUDIO_ALLOWED_EMAIL` | Only Google account allowed into private Studio |
-| `STUDIO_GITHUB_TOKEN` | Fine-grained token with Contents: read and Actions: read; maps private commits and streams their previews/downloads after Studio authentication |
-| `STUDIO_LAUNCH_SECRET` | Shared secret that signs 30-second CloudOps launch tickets and private 12-hour browser sessions; stored only as a sensitive Vercel variable |
-| `STUDIO_LAUNCH_SECRET_JLPT` / `STUDIO_LAUNCH_SECRET_KORYUU` / `STUDIO_LAUNCH_SECRET_MYLIFE` | Isolated signing secrets for each additional Git-connected private Studio web app |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Private Studio and encrypted CloudOps Sync storage |
-| `CLOUDOPS_SYNC_ALLOWED_ORIGINS` | Optional comma-separated hosted CloudOps Coach origins |
+| `RESEND_API_KEY` | Resend API key used by the contact and CV-request forms |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. `mahmoud.jp <noreply@mahmoud.jp>` |
+| `PORTFOLIO_MAIL_TO` | Private inbox that receives form submissions; defaults to `m@mahmoud.jp` |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Storage for opt-in analytics and the contact/CV rate limit |
 
 Set in Vercel → Project Settings → Environment Variables.
 
-### Private commit previews
-
-Projects can publish a `Studio-Web-<project-slug>-<full-sha>` GitHub Actions
-artifact. Studio shows **Open online** beside that exact commit and serves the
-files through `/studio/run/<project-slug>/<full-sha>/`. Both the page and every
-asset are owner-authenticated; private build output stays in its private source
-repository instead of being committed to this public website repository. The
-preview response is not stored by the browser, and preview builds must disable
-offline service workers so a Studio logout remains an effective access boundary.
-
-CloudOps Coach also has a Git-connected Vercel deployment for the newest `main`
-commit. `/studio/launch/cloudops-associate` checks the Google-protected Studio
-session, creates a short-lived signed ticket, and hands it to the CloudOps
-middleware. Direct visits are rejected, while every future GitHub push deploys
-automatically without a GitHub personal access token in Studio.
-
-JLPT Master, Koryuu, and MyLife use the same one-time handoff design with an
-independent secret per app. Snake and Mind Map remain public-source projects;
-their owner-only Studio routes stream the latest `main` files from GitHub with
-`no-store`, so a new push appears without copying another snapshot into this
-repository.
-
-Studio also includes an owner-only **Activity Log**. Meaningful AI and coding
-sessions are stored in the existing private Redis data store, grouped by
-project, searchable, editable, and portable as human/AI-readable Markdown or a
-complete JSON backup. Recent project activity is included automatically in that
-project's AI Starter export. Do not store credentials or other secrets in an
-activity entry.
-
-Each project also has a persistent **AI Session** action. Choose whether the
-session will continue work, build a feature, fix a bug, or review the project;
-record a concrete objective; then copy or download the generated Session Pack
-for ChatGPT or Codex. The pack carries the exact project checkpoint, safe Git
-update instructions, current context, and required completion handoff. Finishing
-the session records changes, outcome, validation, commits, and next step in the
-Activity Log so another device can continue without reconstructing the work.
-
-AI Starter and AI Session exports now include an attached-Markdown intake
-protocol. When Mahmoud gives ChatGPT or Codex a Starter, Session Pack, and
-optional Activity Memory export, the assistant is told to treat the live chat
-request as the task, use the Markdown as context, verify GitHub access and the
-working tree first, and never request or expose secrets.
-
-The latest-source web runner injects a project-scoped base URL into streamed
-HTML, so relative stylesheets and scripts keep working under
-`/studio/live/<project>/`. This is required by projects such as Snake that load
-their engine from relative asset paths.
+The CV itself must not be placed in `public/`. Visitors submit their email and
+an optional note through **Request CV**; Mahmoud receives the request and sends
+the current CV manually.
 
 ## Deployment
 

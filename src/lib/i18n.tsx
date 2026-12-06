@@ -11,12 +11,14 @@ type LocaleContextValue = {
 };
 
 const LocaleContext = createContext<LocaleContextValue>({
-  locale: "en",
+  locale: "ja",
   setLocale: () => {},
   ready: false,
 });
 
-const STORAGE_KEY = "mahmoud-jp-locale";
+// Version the preference key so visitors who previously inherited the old
+// English default start once from the new Japanese default.
+const STORAGE_KEY = "mahmoud-jp-locale-v2";
 
 function dirFor(l: Locale) {
   return l === "ar" ? "rtl" : "ltr";
@@ -28,11 +30,11 @@ function applyLocaleToDom(l: Locale) {
 }
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("ja");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let savedLocale: Locale = "en";
+    let savedLocale: Locale = "ja";
 
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);

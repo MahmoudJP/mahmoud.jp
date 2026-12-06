@@ -2,11 +2,10 @@
 setlocal
 pushd "%~dp0"
 
-set "APP_NAME=Mahmoud Studio"
+set "APP_NAME=mahmoud.jp"
 set "HEALTH_URL=http://127.0.0.1:3000/"
-set "APP_URL=http://localhost:3000/studio"
+set "APP_URL=http://localhost:3000/"
 set "NEXTAUTH_URL=http://localhost:3000"
-set "STUDIO_LOCAL_PREVIEW=1"
 
 where npm.cmd >nul 2>nul
 if errorlevel 1 (
@@ -42,7 +41,7 @@ if errorlevel 1 (
 )
 
 if /I not "%NO_BROWSER%"=="1" start "" "%APP_URL%"
-echo Local studio: %APP_URL%
+echo Local site: %APP_URL%
 
 popd
 endlocal

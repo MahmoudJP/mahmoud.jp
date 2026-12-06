@@ -191,7 +191,7 @@ const copy: Record<Locale, HomeCopy> = {
       {
         period: "2021 — 2024",
         title: "Arabic Interpreter & Translator",
-        meta: "EDJ Translation Company",
+        meta: "Various Translation & Interpreting Projects",
         description:
           "Project-based interpretation and translation across Japanese and Arabic contexts.",
       },
@@ -332,7 +332,7 @@ const copy: Record<Locale, HomeCopy> = {
       {
         period: "2021 — 2024",
         title: "アラビア語通訳・翻訳",
-        meta: "EDJ Translation Company",
+        meta: "多様な翻訳・通訳プロジェクト",
         description:
           "日本語とアラビア語をつなぐプロジェクト単位の通訳・翻訳。",
       },
@@ -473,7 +473,7 @@ const copy: Record<Locale, HomeCopy> = {
       {
         period: "2021 — 2024",
         title: "مترجم عربي فوري وتحريري",
-        meta: "EDJ Translation Company",
+        meta: "مشاريع متنوعة في الترجمة التحريرية والفورية",
         description:
           "ترجمة فورية وتحريرية حسب المشروع بين السياقين الياباني والعربي.",
       },

@@ -27,7 +27,7 @@ const t = {
     contract: "Contract",
     edj: {
       period: "May 2021 - May 2024",
-      company: "EDJ Translation Company",
+      company: "Various Translation & Interpreting Projects",
       role: "Arabic Interpreter & Translator",
       description: "Arabic interpretation and translation services on a project-by-project basis.",
     },
@@ -55,7 +55,7 @@ const t = {
     contract: "業務委託",
     edj: {
       period: "2021年5月 - 2024年5月",
-      company: "EDJ翻訳株式会社",
+      company: "多様な翻訳・通訳プロジェクト",
       role: "アラビア語通訳・翻訳者",
       description: "プロジェクトごとのアラビア語の通訳・翻訳業務を担当。",
     },
@@ -83,7 +83,7 @@ const t = {
     contract: "عقد",
     edj: {
       period: "مايو 2021 - مايو 2024",
-      company: "شركة EDJ للترجمة",
+      company: "مشاريع متنوعة في الترجمة التحريرية والفورية",
       role: "مترجم فوري وتحريري للعربية",
       description: "خدمات ترجمة فورية وتحريرية للعربية على أساس المشاريع.",
     },

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getAnalyticsSummary } from "@/lib/analytics-store";
 
@@ -7,7 +8,11 @@ function isAllowed(req: NextRequest) {
   const key = process.env.ANALYTICS_DASHBOARD_KEY;
   if (!key) return false;
 
-  return req.headers.get("x-dashboard-key") === key || req.nextUrl.searchParams.get("key") === key;
+  const provided = req.headers.get("x-dashboard-key");
+  if (!provided) return false;
+  const expectedBytes = Buffer.from(key);
+  const actualBytes = Buffer.from(provided);
+  return expectedBytes.length === actualBytes.length && timingSafeEqual(expectedBytes, actualBytes);
 }
 
 export async function GET(req: NextRequest) {
